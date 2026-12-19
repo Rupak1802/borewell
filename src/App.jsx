@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
+import RigAnatomyBackground from './components/RigAnatomyBackground';
 import RigAnatomy3D from './components/RigAnatomy3D';
 import { RIG_PARTS } from './data/rigParts';
 import {
-  Phone,
   MapPin,
   Droplets,
   Tractor,
   Compass,
   MessageCircle,
   Instagram,
-  Volume2,
-  VolumeX,
   ChevronRight,
   Cpu,
   ShieldCheck,
+  Send,
+  CheckCircle2,
 } from 'lucide-react';
 
 const WHATSAPP_URL = 'https://wa.me/916369126241';
@@ -39,716 +39,674 @@ const GALLERY_ITEMS = [
 
 export default function App() {
   const [selectedPartId, setSelectedPartId] = useState('mast');
-  const [isMuted, setIsMuted] = useState(true);
+  const [formSubmitted, setFormSubmitted] = useState(false);
 
   const selectedPart = RIG_PARTS.find((p) => p.id === selectedPartId) || RIG_PARTS[0];
 
   return (
-    <div className="blueprint-grid" style={{ minHeight: '100vh', position: 'relative' }}>
-      {/* Top Navigation */}
-      <header
-        className="glass-panel"
-        style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 50,
-          borderLeft: 'none',
-          borderRight: 'none',
-          borderTop: 'none',
-        }}
-      >
-        <div
+    <div style={{ minHeight: '100vh', position: 'relative' }}>
+      {/* 300-Frame Continuous Scroll Background */}
+      <RigAnatomyBackground />
+
+      {/* Foreground Content (Left & Right Spaces, Open Center) */}
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        {/* Top Navigation */}
+        <header
+          className="glass-panel"
           style={{
-            maxWidth: 1320,
-            margin: '0 auto',
-            padding: '12px 24px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 16,
-            flexWrap: 'wrap',
+            position: 'sticky',
+            top: 0,
+            zIndex: 50,
+            borderLeft: 'none',
+            borderRight: 'none',
+            borderTop: 'none',
           }}
         >
-          <a
-            href="#top"
-            style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none', color: '#fff' }}
+          <div
+            style={{
+              maxWidth: 1440,
+              margin: '0 auto',
+              padding: '10px 24px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 16,
+              flexWrap: 'wrap',
+            }}
           >
-            <img
-              src="/assets/logo.jpg"
-              alt="SN Borewells Logo"
-              style={{
-                width: 46,
-                height: 46,
-                borderRadius: '50%',
-                objectFit: 'cover',
-                border: '2px solid #f5b942',
-              }}
-            />
-            <div>
-              <div className="font-display" style={{ fontSize: 18, fontWeight: 700, letterSpacing: '0.06em', color: '#f5b942' }}>
-                SN BOREWELLS
+            <a
+              href="#top"
+              style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none', color: '#0f172a' }}
+            >
+              <img
+                src="/assets/logo.jpg"
+                alt="SN Borewells Logo"
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: '50%',
+                  objectFit: 'cover',
+                  border: '2px solid #d97706',
+                }}
+              />
+              <div>
+                <div className="font-display" style={{ fontSize: 17, fontWeight: 700, letterSpacing: '0.06em', color: '#b45309' }}>
+                  SN BOREWELLS
+                </div>
+                <div className="font-mono" style={{ fontSize: 11, color: '#64748b' }}>
+                  COIMBATORE • SINCE 1986
+                </div>
               </div>
-              <div className="font-mono" style={{ fontSize: 11, color: '#94a3b8' }}>
-                COIMBATORE • SINCE 1986
-              </div>
+            </a>
+
+            <nav className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: 22, flexWrap: 'wrap' }}>
+              <a href="#anatomy" style={{ color: '#334155', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>
+                Rig Anatomy
+              </a>
+              <a href="#operations" style={{ color: '#334155', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>
+                Operations
+              </a>
+              <a href="#services" style={{ color: '#334155', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>
+                Services
+              </a>
+              <a href="#contact" style={{ color: '#334155', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>
+                Contact
+              </a>
+            </nav>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="WhatsApp"
+                title="Chat on WhatsApp"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: 38,
+                  height: 38,
+                  borderRadius: '50%',
+                  background: 'rgba(22, 163, 74, 0.12)',
+                  border: '1px solid rgba(22, 163, 74, 0.35)',
+                  color: '#15803d',
+                  textDecoration: 'none',
+                }}
+              >
+                <MessageCircle size={18} />
+              </a>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                title="Follow on Instagram"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: 38,
+                  height: 38,
+                  borderRadius: '50%',
+                  background: 'rgba(219, 39, 119, 0.10)',
+                  border: '1px solid rgba(219, 39, 119, 0.32)',
+                  color: '#be185d',
+                  textDecoration: 'none',
+                }}
+              >
+                <Instagram size={18} />
+              </a>
             </div>
-          </a>
-
-          <nav style={{ display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-            <a href="#anatomy" style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>
-              3D Rig Anatomy
-            </a>
-            <a href="#operations" style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>
-              Field Video & Gallery
-            </a>
-            <a href="#services" style={{ color: '#cbd5e1', textDecoration: 'none', fontSize: 14, fontWeight: 500 }}>
-              Services
-            </a>
-          </nav>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                padding: '9px 15px',
-                borderRadius: 999,
-                background: 'rgba(37, 211, 102, 0.16)',
-                border: '1px solid rgba(37, 211, 102, 0.5)',
-                color: '#4ade80',
-                textDecoration: 'none',
-                fontSize: 13,
-                fontWeight: 600,
-              }}
-            >
-              <MessageCircle size={16} />
-              WhatsApp
-            </a>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 7,
-                padding: '9px 15px',
-                borderRadius: 999,
-                background: 'rgba(225, 48, 108, 0.16)',
-                border: '1px solid rgba(225, 48, 108, 0.5)',
-                color: '#f472b6',
-                textDecoration: 'none',
-                fontSize: 13,
-                fontWeight: 600,
-              }}
-            >
-              <Instagram size={16} />
-              Instagram
-            </a>
           </div>
-        </div>
-      </header>
+        </header>
 
-      {/* Hero Section with Background Video */}
-      <section
-        id="top"
-        style={{
-          position: 'relative',
-          minHeight: '86vh',
-          display: 'flex',
-          alignItems: 'center',
-          overflow: 'hidden',
-          borderBottom: '1px solid rgba(245, 185, 66, 0.18)',
-        }}
-      >
-        <video
-          src="/assets/video.mp4"
-          autoPlay
-          loop
-          muted={isMuted}
-          playsInline
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            opacity: 0.34,
-            filter: 'contrast(1.1) saturate(1.15)',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'linear-gradient(180deg, rgba(6,8,13,0.72) 0%, rgba(6,8,13,0.55) 45%, rgba(6,8,13,0.98) 100%)',
-          }}
-        />
-
-        <div
-          style={{
-            position: 'relative',
-            zIndex: 2,
-            maxWidth: 1320,
-            margin: '0 auto',
-            padding: '64px 24px',
-            width: '100%',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: 40,
-            alignItems: 'center',
-          }}
+        {/* Hero Section: Left & Right Cards, Open Center */}
+        <section
+          id="top"
+          className="split-row"
         >
-          <div>
+          {/* Left Hero Card */}
+          <div
+            className="glass-panel side-card"
+            style={{
+              borderRadius: 22,
+              padding: 26,
+            }}
+          >
             <div
               className="font-mono"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 8,
-                padding: '6px 14px',
+                padding: '6px 12px',
                 borderRadius: 999,
-                background: 'rgba(245, 185, 66, 0.12)',
-                border: '1px solid rgba(245, 185, 66, 0.35)',
-                color: '#f5b942',
-                fontSize: 12,
-                marginBottom: 20,
+                background: 'rgba(2, 132, 199, 0.12)',
+                border: '1px solid rgba(2, 132, 199, 0.35)',
+                color: '#0369a1',
+                fontSize: 11,
+                fontWeight: 600,
+                marginBottom: 16,
               }}
             >
-              <MapPin size={14} />
-              COIMBATORE, TAMIL NADU • WELL WATER DRILLING SERVICE
+              <Cpu size={14} />
+              HARD-ROCK BOREWELL ENGINEERING
             </div>
 
             <h1
               className="font-display"
               style={{
-                fontSize: 'clamp(2.3rem, 4.8vw, 4.1rem)',
-                lineHeight: 1.08,
-                fontWeight: 800,
-                color: '#ffffff',
-                marginBottom: 18,
+                fontSize: 'clamp(1.8rem, 3vw, 2.5rem)',
+                lineHeight: 1.15,
+                fontWeight: 700,
+                color: '#0f172a',
+                marginBottom: 14,
               }}
             >
-              DEEP DRILLING. <br />
-              <span style={{ color: '#f5b942' }}>RELIABLE WATER</span> SOLUTIONS.
+              Deep Aquifer Drilling,{' '}
+              <span style={{ color: '#b45309' }}>Engineered for Generations.</span>
             </h1>
 
-            <p style={{ fontSize: 17, lineHeight: 1.7, color: '#cbd5e1', maxWidth: 560, marginBottom: 28 }}>
-              Trusted since 1986 for high-pressure DTH borewell drilling, scientific water divining, and
-              farm &amp; residential water solutions across Coimbatore. Explore our interactive 3D skeleton rig
-              anatomy below.
+            <p style={{ fontSize: 14.5, lineHeight: 1.65, color: '#334155', marginBottom: 22 }}>
+              Serving Coimbatore and Tamil Nadu since 1986 with high-pressure DTH rigs, geological
+              survey precision, and end-to-end casing &amp; submersible completion.
             </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginBottom: 28 }}>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noreferrer"
+                href="#anatomy"
                 className="glow-gold"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: 10,
-                  padding: '14px 24px',
+                  gap: 8,
+                  padding: '12px 20px',
                   borderRadius: 12,
-                  background: 'linear-gradient(135deg, #25d366 0%, #16a34a 100%)',
-                  color: '#041208',
-                  fontWeight: 700,
-                  fontSize: 15,
+                  background: 'linear-gradient(135deg, #b45309, #d97706)',
+                  color: '#ffffff',
                   textDecoration: 'none',
-                }}
-              >
-                <MessageCircle size={19} />
-                Chat on WhatsApp for Free Quote
-              </a>
-
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 10,
-                  padding: '14px 24px',
-                  borderRadius: 12,
-                  background: 'linear-gradient(135deg, rgba(225,48,108,0.22) 0%, rgba(131,58,180,0.22) 100%)',
-                  border: '1px solid rgba(225, 48, 108, 0.55)',
-                  color: '#f9a8d4',
                   fontWeight: 600,
-                  fontSize: 15,
-                  textDecoration: 'none',
+                  fontSize: 13.5,
                 }}
               >
-                <Instagram size={19} />
-                @sn_borewells
+                Explore Rig Anatomy
+                <ChevronRight size={16} />
               </a>
 
               <a
-                href="#anatomy"
+                href="#contact"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 8,
-                  padding: '14px 22px',
+                  padding: '12px 18px',
                   borderRadius: 12,
-                  background: 'rgba(56, 189, 248, 0.12)',
-                  border: '1px solid rgba(56, 189, 248, 0.4)',
-                  color: '#38bdf8',
-                  fontWeight: 600,
-                  fontSize: 15,
+                  background: 'rgba(255, 255, 255, 0.92)',
+                  border: '1px solid rgba(15, 23, 42, 0.15)',
+                  color: '#0f172a',
                   textDecoration: 'none',
+                  fontWeight: 600,
+                  fontSize: 13.5,
                 }}
               >
-                Explore 3D Rig Anatomy
-                <ChevronRight size={18} />
-              </a>
-            </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'center' }}>
-              <a
-                href="tel:6369126241"
-                className="font-mono"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  color: '#f5b942',
-                  textDecoration: 'none',
-                  fontSize: 15,
-                  fontWeight: 600,
-                }}
-              >
-                <Phone size={16} /> 6369126241
-              </a>
-              <span style={{ color: '#475569' }}>|</span>
-              <a
-                href="tel:8220192908"
-                className="font-mono"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  color: '#f5b942',
-                  textDecoration: 'none',
-                  fontSize: 15,
-                  fontWeight: 600,
-                }}
-              >
-                <Phone size={16} /> 8220192908
+                <MapPin size={15} color="#b45309" />
+                Contact Us
               </a>
             </div>
           </div>
 
-          {/* Right Hero Emblem Card */}
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div
-              className="glass-panel"
-              style={{
-                padding: 24,
-                borderRadius: 24,
-                maxWidth: 380,
-                width: '100%',
-                textAlign: 'center',
-                position: 'relative',
-              }}
-            >
-              <img
-                src="/assets/logo.jpg"
-                alt="SN Borewells Emblem"
-                style={{
-                  width: 170,
-                  height: 170,
-                  borderRadius: '50%',
-                  objectFit: 'cover',
-                  border: '3px solid #f5b942',
-                  marginBottom: 16,
-                  boxShadow: '0 0 40px rgba(245, 185, 66, 0.25)',
-                }}
-              />
-              <div className="font-display" style={{ fontSize: 22, fontWeight: 700, color: '#f5b942' }}>
-                SN BOREWELLS
-              </div>
-              <div className="font-mono" style={{ fontSize: 12, color: '#94a3b8', marginTop: 4, marginBottom: 16 }}>
-                EST. 1986 • COIMBATORE
-              </div>
-              <button
-                onClick={() => setIsMuted((m) => !m)}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  padding: '8px 14px',
-                  borderRadius: 999,
-                  background: 'rgba(15, 23, 42, 0.8)',
-                  border: '1px solid rgba(148, 163, 184, 0.3)',
-                  color: '#e2e8f0',
-                  fontSize: 12,
-                  cursor: 'pointer',
-                }}
-              >
-                {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
-                {isMuted ? 'Unmute Background Rig Video' : 'Mute Background Rig Video'}
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive 3D Skeleton Rig Anatomy Section */}
-      <section id="anatomy" style={{ maxWidth: 1320, margin: '0 auto', padding: '80px 24px' }}>
-        <div style={{ marginBottom: 32 }}>
+          {/* Right Quick Stats Card */}
           <div
-            className="font-mono"
+            className="glass-panel side-card"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              color: '#38bdf8',
-              fontSize: 12,
-              letterSpacing: '0.08em',
-              marginBottom: 10,
-            }}
-          >
-            <Cpu size={15} />
-            INTERACTIVE 3D SKELETON ANATOMY
-          </div>
-          <h2 className="font-display" style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.7rem)', color: '#fff' }}>
-            Borewell Machine <span style={{ color: '#f5b942' }}>3D Skeleton UI</span>
-          </h2>
-          <p style={{ color: '#94a3b8', maxWidth: 680, marginTop: 8, lineHeight: 1.6 }}>
-            Inspect every subsystem of our heavy-duty DTH borewell rig. Drag to orbit in 3D, slide the
-            Exploded View control, or click any glowing skeleton component to view its engineering specs.
-          </p>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-            gap: 24,
-            alignItems: 'stretch',
-          }}
-        >
-          {/* 3D Canvas */}
-          <div
-            className="glass-panel"
-            style={{
+              maxWidth: 340,
               borderRadius: 20,
-              overflow: 'hidden',
-              minHeight: 540,
-              gridColumn: 'span 1',
-            }}
-          >
-            <RigAnatomy3D selectedPartId={selectedPartId} onSelectPart={setSelectedPartId} />
-          </div>
-
-          {/* Anatomy Inspector HUD */}
-          <div
-            className="glass-panel"
-            style={{
-              borderRadius: 20,
-              padding: 24,
+              padding: 20,
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between',
-              gap: 20,
+              gap: 12,
+            }}
+          >
+            <div className="font-mono" style={{ fontSize: 11, color: '#0284c7', fontWeight: 700 }}>
+              SCROLL TO ANIMATE RIG
+            </div>
+            <div style={{ fontSize: 14, color: '#334155', lineHeight: 1.55 }}>
+              Scroll down to smoothly scrub through our 300-frame borewell drilling sequence in the
+              center background.
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              <div style={{ padding: 10, borderRadius: 10, background: 'rgba(255,255,255,0.75)' }}>
+                <div className="font-mono" style={{ fontSize: 16, fontWeight: 700, color: '#b45309' }}>1,500+ ft</div>
+                <div style={{ fontSize: 11, color: '#64748b' }}>Max Depth</div>
+              </div>
+              <div style={{ padding: 10, borderRadius: 10, background: 'rgba(255,255,255,0.75)' }}>
+                <div className="font-mono" style={{ fontSize: 16, fontWeight: 700, color: '#b45309' }}>1,100 CFM</div>
+                <div style={{ fontSize: 11, color: '#64748b' }}>DTH Air</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Rig Anatomy Section: Left (3D Skeleton) & Right (System Selector) */}
+        <section
+          id="anatomy"
+          className="split-row"
+        >
+          {/* Left: 3D Borewell Machine Skeleton */}
+          <div
+            className="glass-panel side-card"
+            style={{
+              borderRadius: 20,
+              padding: 18,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 14,
             }}
           >
             <div>
-              <div className="font-mono" style={{ fontSize: 11, color: '#94a3b8', marginBottom: 10 }}>
-                SELECT RIG SUBSYSTEM ({RIG_PARTS.length} MODULES)
+              <div className="font-mono" style={{ fontSize: 11, color: '#b45309', fontWeight: 600 }}>
+                3D RIG ANATOMY
               </div>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 24 }}>
-                {RIG_PARTS.map((part) => {
-                  const active = part.id === selectedPartId;
-                  return (
-                    <button
-                      key={part.id}
-                      onClick={() => setSelectedPartId(part.id)}
-                      style={{
-                        padding: '7px 12px',
-                        borderRadius: 8,
-                        border: `1px solid ${active ? part.color : 'rgba(148,163,184,0.22)'}`,
-                        background: active ? `${part.color}22` : 'rgba(15, 23, 42, 0.55)',
-                        color: active ? '#fff' : '#94a3b8',
-                        fontSize: 12,
-                        fontWeight: active ? 600 : 500,
-                        cursor: 'pointer',
-                        transition: 'all 0.2s ease',
-                      }}
-                    >
-                      {part.name.split(' ')[0]} {part.name.split(' ')[1] || ''}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Selected Part Details */}
-              <div
-                style={{
-                  padding: 20,
-                  borderRadius: 16,
-                  background: 'rgba(6, 8, 13, 0.65)',
-                  border: `1px solid ${selectedPart.color}55`,
-                }}
-              >
-                <div className="font-mono" style={{ fontSize: 12, color: selectedPart.color, marginBottom: 6 }}>
-                  {selectedPart.code}
-                </div>
-                <h3 style={{ fontSize: 22, fontWeight: 700, color: '#fff', marginBottom: 10 }}>
-                  {selectedPart.name}
-                </h3>
-                <p style={{ fontSize: 14, lineHeight: 1.65, color: '#cbd5e1', marginBottom: 18 }}>
-                  {selectedPart.description}
-                </p>
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
-                  {selectedPart.specs.map((spec) => (
-                    <div
-                      key={spec.label}
-                      style={{
-                        padding: '10px 12px',
-                        borderRadius: 10,
-                        background: 'rgba(15, 23, 42, 0.8)',
-                        border: '1px solid rgba(148, 163, 184, 0.15)',
-                      }}
-                    >
-                      <div className="font-mono" style={{ fontSize: 10, color: '#94a3b8', marginBottom: 4 }}>
-                        {spec.label}
-                      </div>
-                      <div style={{ fontSize: 13, fontWeight: 700, color: '#f8fafc' }}>{spec.value}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <h2 className="font-display" style={{ fontSize: 22, color: '#0f172a', marginTop: 4 }}>
+                {selectedPart.name}
+              </h2>
             </div>
 
             <div
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 12,
-                paddingTop: 14,
-                borderTop: '1px solid rgba(148, 163, 184, 0.15)',
-                flexWrap: 'wrap',
+                position: 'relative',
+                borderRadius: 14,
+                overflow: 'hidden',
+                minHeight: 300,
+                background: '#0b1120',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#94a3b8', fontSize: 13 }}>
-                <ShieldCheck size={16} color="#25d366" />
-                Need this rig at your site?
-              </div>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  padding: '9px 16px',
-                  borderRadius: 10,
-                  background: '#25d366',
-                  color: '#041208',
-                  fontWeight: 700,
-                  fontSize: 13,
-                  textDecoration: 'none',
-                }}
-              >
-                <MessageCircle size={15} />
-                Book Site Inspection
-              </a>
+              <RigAnatomy3D
+                selectedPartId={selectedPartId}
+                onSelectPart={setSelectedPartId}
+              />
+            </div>
+
+            <p style={{ fontSize: 13.5, lineHeight: 1.6, color: '#475569' }}>
+              {selectedPart.description}
+            </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+              {selectedPart.specs.map((spec) => (
+                <div
+                  key={spec.label}
+                  style={{
+                    padding: '8px 10px',
+                    borderRadius: 10,
+                    background: 'rgba(255, 255, 255, 0.85)',
+                    border: '1px solid rgba(15, 23, 42, 0.08)',
+                  }}
+                >
+                  <div style={{ fontSize: 10, color: '#64748b' }}>{spec.label}</div>
+                  <div className="font-mono" style={{ fontSize: 12, fontWeight: 600, color: '#b45309' }}>
+                    {spec.value}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Field Video & Photo Gallery */}
-      <section id="operations" style={{ maxWidth: 1320, margin: '0 auto', padding: '40px 24px 80px' }}>
-        <div style={{ marginBottom: 32 }}>
-          <div className="font-mono" style={{ color: '#f5b942', fontSize: 12, letterSpacing: '0.08em', marginBottom: 8 }}>
-            LIVE FIELD OPERATIONS
-          </div>
-          <h2 className="font-display" style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.6rem)', color: '#fff' }}>
-            In Action Across <span style={{ color: '#38bdf8' }}>Coimbatore</span>
-          </h2>
-        </div>
-
-        {/* Dedicated Cinema Video */}
-        <div
-          className="glass-panel"
-          style={{
-            borderRadius: 20,
-            overflow: 'hidden',
-            marginBottom: 28,
-            padding: 16,
-          }}
-        >
-          <video
-            src="/assets/video.mp4"
-            controls
-            playsInline
+          {/* Right: 8-System Selector */}
+          <div
+            className="glass-panel"
             style={{
+              maxWidth: 380,
               width: '100%',
-              maxHeight: 520,
-              borderRadius: 14,
-              objectFit: 'cover',
-              background: '#000',
+              borderRadius: 20,
+              padding: 18,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
             }}
-          />
-        </div>
+          >
+            <div className="font-mono" style={{ fontSize: 11, color: '#b45309', fontWeight: 700, marginBottom: 4 }}>
+              SELECT MACHINE SYSTEM
+            </div>
+            {RIG_PARTS.map((part) => {
+              const isSelected = part.id === selectedPart.id;
+              return (
+                <button
+                  key={part.id}
+                  type="button"
+                  onClick={() => setSelectedPartId(part.id)}
+                  style={{
+                    textAlign: 'left',
+                    padding: '10px 12px',
+                    borderRadius: 10,
+                    border: isSelected
+                      ? '1px solid rgba(180, 83, 9, 0.45)'
+                      : '1px solid rgba(15, 23, 42, 0.08)',
+                    background: isSelected
+                      ? 'rgba(217, 119, 6, 0.12)'
+                      : 'rgba(255, 255, 255, 0.72)',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 10,
+                  }}
+                >
+                  <div>
+                    <div className="font-mono" style={{ fontSize: 10, color: isSelected ? '#b45309' : '#64748b', fontWeight: 600 }}>
+                      {part.code}
+                    </div>
+                    <div style={{ fontSize: 13.5, fontWeight: 600, color: '#0f172a' }}>
+                      {part.name}
+                    </div>
+                  </div>
+                  <ChevronRight size={15} color={isSelected ? '#b45309' : '#94a3b8'} />
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
-        {/* 3-Card Photo Gallery */}
-        <div
+        {/* Field Operations: Alternating Left & Right */}
+        <section
+          id="operations"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-            gap: 20,
+            maxWidth: 1440,
+            margin: '0 auto',
+            padding: '40px 24px 120px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 48,
           }}
         >
-          {GALLERY_ITEMS.map((item) => (
+          {GALLERY_ITEMS.map((item, idx) => (
             <div
               key={item.src}
               className="glass-panel"
               style={{
+                maxWidth: 380,
+                width: '100%',
                 borderRadius: 18,
                 overflow: 'hidden',
-                transition: 'transform 0.3s ease',
+                alignSelf: idx % 2 === 0 ? 'flex-start' : 'flex-end',
               }}
             >
-              <div style={{ height: 240, overflow: 'hidden' }}>
+              <div style={{ aspectRatio: '16 / 10', overflow: 'hidden' }}>
                 <img
                   src={item.src}
                   alt={item.title}
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 />
               </div>
-              <div style={{ padding: 18 }}>
-                <div className="font-mono" style={{ fontSize: 11, color: '#f5b942', marginBottom: 6 }}>
+              <div style={{ padding: 14 }}>
+                <div className="font-mono" style={{ fontSize: 11, color: '#b45309', fontWeight: 600, marginBottom: 4 }}>
                   {item.tag}
                 </div>
-                <div style={{ fontSize: 16, fontWeight: 600, color: '#fff' }}>{item.title}</div>
+                <div style={{ fontSize: 15, fontWeight: 600, color: '#0f172a' }}>{item.title}</div>
               </div>
             </div>
           ))}
-        </div>
-      </section>
+        </section>
 
-      {/* Services Section */}
-      <section id="services" style={{ maxWidth: 1320, margin: '0 auto', padding: '20px 24px 80px' }}>
-        <div
+        {/* Services: Left & Right Columns */}
+        <section
+          id="services"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: 20,
-          }}
-        >
-          {[
-            {
-              icon: <Tractor size={26} color="#f5b942" />,
-              title: 'Borewell Drilling',
-              desc: 'High-capacity 4.5", 6.5", and 8" DTH drilling for deep hard-rock aquifers in Coimbatore.',
-            },
-            {
-              icon: <Compass size={26} color="#38bdf8" />,
-              title: 'Water Diviner',
-              desc: 'Accurate groundwater point selection before drilling to maximize water yield.',
-            },
-            {
-              icon: <Droplets size={26} color="#4ade80" />,
-              title: 'Farm & Residential',
-              desc: 'Complete borewell + casing solutions tailored for agricultural lands, homes, and apartments.',
-            },
-          ].map((svc) => (
-            <div key={svc.title} className="glass-panel" style={{ padding: 26, borderRadius: 18 }}>
-              <div style={{ marginBottom: 14 }}>{svc.icon}</div>
-              <h3 style={{ fontSize: 19, fontWeight: 700, color: '#fff', marginBottom: 8 }}>{svc.title}</h3>
-              <p style={{ fontSize: 14, color: '#94a3b8', lineHeight: 1.6 }}>{svc.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer
-        style={{
-          borderTop: '1px solid rgba(245, 185, 66, 0.18)',
-          background: 'rgba(6, 8, 13, 0.95)',
-          padding: '36px 24px',
-        }}
-      >
-        <div
-          style={{
-            maxWidth: 1320,
+            maxWidth: 1440,
             margin: '0 auto',
+            padding: '40px 24px 120px',
             display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
             justifyContent: 'space-between',
-            gap: 20,
+            alignItems: 'flex-start',
+            gap: 32,
+            flexWrap: 'wrap',
           }}
         >
-          <div>
-            <div className="font-display" style={{ fontSize: 18, fontWeight: 700, color: '#f5b942' }}>
-              SN BOREWELLS • COIMBATORE
-            </div>
-            <div style={{ fontSize: 13, color: '#94a3b8', marginTop: 4 }}>
-              Call: 6369126241 | 8220192908 • Since 1986
-            </div>
+          <div style={{ maxWidth: 380, width: '100%', display: 'flex', flexDirection: 'column', gap: 16 }}>
+            {[
+              {
+                icon: <Droplets size={20} color="#b45309" />,
+                title: 'Residential & Commercial Borewells',
+                desc: 'Clean, high-yield 4.5" and 6.5" borewells with heavy-gauge PVC/MS casing.',
+              },
+              {
+                icon: <Tractor size={20} color="#b45309" />,
+                title: 'Agricultural & Farm Drilling',
+                desc: 'Deep hard-rock aquifer drilling up to 1,500+ ft for reliable irrigation.',
+              },
+            ].map((srv) => (
+              <div key={srv.title} className="glass-panel" style={{ borderRadius: 16, padding: 18 }}>
+                <div style={{ marginBottom: 10 }}>{srv.icon}</div>
+                <h3 style={{ fontSize: 15.5, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>{srv.title}</h3>
+                <p style={{ fontSize: 13.5, lineHeight: 1.55, color: '#475569' }}>{srv.desc}</p>
+              </div>
+            ))}
           </div>
 
-          <div style={{ display: 'flex', gap: 12 }}>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '10px 18px',
-                borderRadius: 10,
-                background: '#25d366',
-                color: '#041208',
-                fontWeight: 700,
-                fontSize: 13,
-                textDecoration: 'none',
-              }}
-            >
-              <MessageCircle size={16} />
-              Open WhatsApp
-            </a>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                padding: '10px 18px',
-                borderRadius: 10,
-                background: 'rgba(225, 48, 108, 0.2)',
-                border: '1px solid rgba(225, 48, 108, 0.5)',
-                color: '#f9a8d4',
-                fontWeight: 600,
-                fontSize: 13,
-                textDecoration: 'none',
-              }}
-            >
-              <Instagram size={16} />
-              Open Instagram
-            </a>
+          <div style={{ maxWidth: 380, width: '100%', display: 'flex', flexDirection: 'column', gap: 16 }}>
+            {[
+              {
+                icon: <Compass size={20} color="#b45309" />,
+                title: 'Geological & Point Survey',
+                desc: 'Scientific groundwater point selection before rig mobilization.',
+              },
+              {
+                icon: <ShieldCheck size={20} color="#b45309" />,
+                title: 'Flushing & Well Rehabilitation',
+                desc: 'High-pressure air compressor flushing to restore existing borewell yield.',
+              },
+            ].map((srv) => (
+              <div key={srv.title} className="glass-panel" style={{ borderRadius: 16, padding: 18 }}>
+                <div style={{ marginBottom: 10 }}>{srv.icon}</div>
+                <h3 style={{ fontSize: 15.5, fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>{srv.title}</h3>
+                <p style={{ fontSize: 13.5, lineHeight: 1.55, color: '#475569' }}>{srv.desc}</p>
+              </div>
+            ))}
           </div>
-        </div>
-      </footer>
+        </section>
+
+        {/* Contact Page Section: Google Map Left, Form Right */}
+        <section
+          id="contact"
+          className="split-row"
+          style={{ alignItems: 'stretch' }}
+        >
+          {/* Left: Google Map */}
+          <div
+            className="glass-panel"
+            style={{
+              maxWidth: 440,
+              width: '100%',
+              borderRadius: 20,
+              overflow: 'hidden',
+              minHeight: 380,
+              display: 'flex',
+              flexDirection: 'column',
+            }}
+          >
+            <iframe
+              title="SN Borewells Location"
+              src="https://maps.google.com/maps?q=Coimbatore,Tamil%20Nadu&t=&z=12&ie=UTF8&iwloc=&output=embed"
+              style={{ width: '100%', height: '100%', minHeight: 380, border: 0, display: 'block' }}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+
+          {/* Right: Contact Form */}
+          <div
+            className="glass-panel"
+            style={{
+              maxWidth: 440,
+              width: '100%',
+              borderRadius: 20,
+              padding: 24,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+            }}
+          >
+            <div className="font-mono" style={{ fontSize: 11, color: '#b45309', fontWeight: 700, marginBottom: 6 }}>
+              CONTACT &amp; INQUIRY
+            </div>
+            <h2 className="font-display" style={{ fontSize: 22, color: '#0f172a', marginBottom: 16 }}>
+              Book a Borewell Rig
+            </h2>
+
+            {formSubmitted ? (
+              <div style={{ textAlign: 'center', padding: '24px 12px' }}>
+                <CheckCircle2 size={42} color="#16a34a" style={{ margin: '0 auto 12px' }} />
+                <h3 style={{ fontSize: 18, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
+                  Inquiry Received
+                </h3>
+                <p style={{ fontSize: 13.5, color: '#475569', marginBottom: 18 }}>
+                  Thank you for contacting SN Borewells. Our team will reach out shortly.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setFormSubmitted(false)}
+                  style={{
+                    padding: '10px 18px',
+                    borderRadius: 10,
+                    border: '1px solid rgba(180, 83, 9, 0.35)',
+                    background: 'rgba(217, 119, 6, 0.1)',
+                    color: '#b45309',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Send Another Message
+                </button>
+              </div>
+            ) : (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  setFormSubmitted(true);
+                }}
+                style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+              >
+                <input
+                  type="text"
+                  required
+                  placeholder="Full Name"
+                  style={{
+                    width: '100%',
+                    padding: '11px 14px',
+                    borderRadius: 10,
+                    border: '1px solid rgba(15, 23, 42, 0.15)',
+                    background: 'rgba(255, 255, 255, 0.92)',
+                    color: '#0f172a',
+                    fontSize: 14,
+                    outline: 'none',
+                  }}
+                />
+                <input
+                  type="text"
+                  required
+                  placeholder="Email or Phone"
+                  style={{
+                    width: '100%',
+                    padding: '11px 14px',
+                    borderRadius: 10,
+                    border: '1px solid rgba(15, 23, 42, 0.15)',
+                    background: 'rgba(255, 255, 255, 0.92)',
+                    color: '#0f172a',
+                    fontSize: 14,
+                    outline: 'none',
+                  }}
+                />
+                <select
+                  defaultValue="residential"
+                  style={{
+                    width: '100%',
+                    padding: '11px 14px',
+                    borderRadius: 10,
+                    border: '1px solid rgba(15, 23, 42, 0.15)',
+                    background: 'rgba(255, 255, 255, 0.92)',
+                    color: '#0f172a',
+                    fontSize: 14,
+                    outline: 'none',
+                  }}
+                >
+                  <option value="residential">Residential / Commercial Borewell</option>
+                  <option value="agricultural">Agricultural / Farm Drilling</option>
+                  <option value="survey">Geological Point Survey</option>
+                  <option value="flushing">Flushing &amp; Rehabilitation</option>
+                </select>
+                <textarea
+                  rows={3}
+                  required
+                  placeholder="Location, approximate depth, or site details..."
+                  style={{
+                    width: '100%',
+                    padding: '11px 14px',
+                    borderRadius: 10,
+                    border: '1px solid rgba(15, 23, 42, 0.15)',
+                    background: 'rgba(255, 255, 255, 0.92)',
+                    color: '#0f172a',
+                    fontSize: 14,
+                    resize: 'vertical',
+                    outline: 'none',
+                  }}
+                />
+                <button
+                  type="submit"
+                  style={{
+                    marginTop: 4,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 8,
+                    padding: '13px 20px',
+                    borderRadius: 12,
+                    border: 'none',
+                    background: 'linear-gradient(135deg, #b45309, #d97706)',
+                    color: '#ffffff',
+                    fontSize: 14,
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <Send size={16} />
+                  Send Inquiry
+                </button>
+              </form>
+            )}
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer
+          className="glass-panel"
+          style={{
+            borderLeft: 'none',
+            borderRight: 'none',
+            borderBottom: 'none',
+            padding: '20px 24px',
+          }}
+        >
+          <div
+            style={{
+              maxWidth: 1440,
+              margin: '0 auto',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 12,
+              fontSize: 13,
+              color: '#475569',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <MapPin size={15} color="#b45309" />
+              <span>SN Borewells • Coimbatore, Tamil Nadu</span>
+            </div>
+            <div>© {new Date().getFullYear()} SN Borewells. All rights reserved.</div>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }
